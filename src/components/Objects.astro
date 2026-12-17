@@ -2,6 +2,7 @@
 import Section from "./Section.astro";
 import FutureLink from "./FutureLink.astro";
 import { objects } from "../data/site";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const def = "savyn";
 ---
 <Section id="objects" rec="R-207,R-307,S-R103" class="section objs" label="Реалізовані об'єкти на шкалі потужності">
@@ -24,7 +25,7 @@ const def = "savyn";
           </label>
           <div class="card">
             <div class="card__in">
-              <img src={`/img/${o.img}.webp`} width="700" height="525" loading="lazy" decoding="async" alt={`${o.title}, ${o.location}`} />
+              <img src={`${base}img/${o.img}.webp`} width="700" height="525" loading="lazy" decoding="async" alt={`${o.title}, ${o.location}`} />
               <div class="card__body">
                 <h3>{o.title}</h3>
                 <dl>

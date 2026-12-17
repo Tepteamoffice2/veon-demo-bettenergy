@@ -1,6 +1,7 @@
 ---
 import FutureLink from "./FutureLink.astro";
 import { phone, address } from "../data/site";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const nav = [
   ["#hero", "Ціни"], ["#business", "Бізнесу"], ["#objects", "Об'єкти"],
   ["#turnkey", "Під ключ"], ["#storage", "Накопичувачі"], ["#contacts", "Контакти"],
@@ -9,7 +10,7 @@ const nav = [
 <header class="hd" data-rec="R-002">
   <div class="container hd__row">
     <a class="hd__logo" href="#top" aria-label="BETTENERGY — на початок сторінки">
-      <img src="/img/logo.webp" alt="BETTENERGY" width="495" height="120" />
+      <img src={`${base}img/logo.webp`} alt="BETTENERGY" width="495" height="120" />
     </a>
     <nav class="hd__nav" aria-label="Розділи сторінки" data-rec="R-209">
       <ul>

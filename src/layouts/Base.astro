@@ -1,6 +1,8 @@
 ---
 import "../styles/tokens.css";
 import "../styles/global.css";
+import geoFont from "../assets/fonts/geologica-cyrillic.woff2?url";
+import onestFont from "../assets/fonts/onest-cyrillic.woff2?url";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; bodyRec?: string; }
 const { lang, title, description, canonical, bodyRec } = Astro.props;
@@ -18,8 +20,8 @@ const { lang, title, description, canonical, bodyRec } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="data:," />
-    <link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geoFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={onestFont} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top" data-rec={bodyRec}>

@@ -1,0 +1,155 @@
+---
+import Section from "./Section.astro";
+import { packages, fmt, phone, messengers } from "../data/site";
+const def = 10;
+---
+<Section id="hero" rec="R-203,R-301,R-212,R-204,R-202,R-002,G-R003,M-R001,S-R102" class="hero" label="Ціни на сонячні електростанції для дому">
+  <div class="container hero__grid pk">
+    <div class="hero__text">
+      <h1>Сонячні електростанції під ключ у Києві та Київській області</h1>
+      <p class="lead">Оберіть потужність станції для дому — ціна пакета видна одразу, без заявки.</p>
+      <fieldset class="scale">
+        <legend class="scale__legend visually-hidden">Потужність станції, кВт</legend>
+        <div class="scale__track">
+          <span class="scale__thumb" aria-hidden="true"></span>
+          {packages.map((p) => (
+            <>
+              <input class="visually-hidden" type="radio" name="kw" id={`kw-${p.kw}`} value={p.kw} checked={p.kw === def} />
+              <label for={`kw-${p.kw}`}><span class="scale__n">{p.kw}</span><span class="scale__u">кВт</span></label>
+            </>
+          ))}
+        </div>
+        <div class="scale__ticks" aria-hidden="true"></div>
+      </fieldset>
+    </div>
+
+    <div class="hero__price">
+      <div class="out" aria-live="polite">
+        {packages.map((p) => (
+          <div class={`panel pn-${p.kw}`}>
+            <div class="panel__name">Пакет «{p.name}», {p.kw} кВт</div>
+            <dl class="prices">
+              <div>
+                <dt>Мережева СЕС</dt>
+                <dd class="price">{fmt(p.grid)}<span> $</span></dd>
+              </div>
+              <div>
+                <dt>Гібридна + акумулятор</dt>
+                <dd class="price"><span class="from">від</span> {fmt(p.hybrid)}<span> $</span></dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div class="hero__actions">
+        <a class="btn" href={phone.tel}>Подзвонити: {phone.short}</a>
+        <div class="chips">
+          {messengers.map((m) => <a class="chip" href={m.href} rel="noopener">{m.name}</a>)}
+        </div>
+      </div>
+      <p class="hero__time">Монтаж приватної СЕС — 1–3 дні</p>
+    </div>
+
+    <details class="all">
+      <summary>Усі пакети для дому</summary>
+      <div class="all__wrap">
+        <table>
+          <caption class="visually-hidden">Ціни пакетів СЕС для дому, USD</caption>
+          <thead><tr><th scope="col">Потужність і пакет</th><th scope="col">Мережева СЕС</th><th scope="col">Гібридна + акумулятор</th></tr></thead>
+          <tbody>
+            {packages.map((p) => (
+              <tr>
+                <th scope="row"><span class="t-kw">{p.kw} кВт</span><span class="t-name">{p.name}</span></th>
+                <td>{fmt(p.grid)} $</td>
+                <td>від {fmt(p.hybrid)} $</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { padding-block: 32px var(--section-y); }
+  .hero__grid { display: grid; gap: 32px; }
+  .hero__text { display: grid; gap: 20px; align-content: start; }
+  .hero__text .lead { color: var(--color-muted); }
+
+  /* the kilowatt scale: radios drive everything, no script needed */
+  .scale { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; }
+  .scale__legend { padding: 0; margin-bottom: 12px; font-weight: 600; font-size: var(--fs-s); color: var(--color-muted); }
+  .scale__track { position: relative; display: flex; border: 1.5px solid var(--color-text); border-radius: var(--radius); }
+  .scale__thumb { position: absolute; inset: -1.5px auto -1.5px -1.5px; width: calc((100% + 3px) / 6); background: var(--color-accent); border-radius: var(--radius); transform: translateX(calc(var(--i, 1) * 100%)); transition: transform 240ms var(--ease-out); }
+  .scale label { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; cursor: pointer; color: var(--color-text); transition: background-color 150ms var(--ease-out); border-radius: var(--radius); }
+  .scale label:hover { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+  .scale input:checked + label:hover { background: transparent; }
+  .scale input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .scale__n { font: 700 var(--fs-xl)/1 var(--font-display); }
+  .scale__u { font-size: .75rem; font-weight: 600; margin-top: 2px; }
+  .scale__ticks { height: 14px; margin-top: 4px; transform-origin: left center; animation: draw 600ms var(--ease-out) both; background:
+    repeating-linear-gradient(90deg, var(--color-text) 0 1.5px, transparent 1.5px calc(100% / 6)) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px calc(100% / 30)) 0 100% / 100% 7px no-repeat; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .pk:has(#kw-5:checked) { --i: 0; }
+  .pk:has(#kw-10:checked) { --i: 1; }
+  .pk:has(#kw-15:checked) { --i: 2; }
+  .pk:has(#kw-20:checked) { --i: 3; }
+  .pk:has(#kw-25:checked) { --i: 4; }
+  .pk:has(#kw-30:checked) { --i: 5; }
+
+  .hero__price { align-self: start; background: var(--color-mist); border-radius: var(--radius); padding: 24px 20px; display: grid; gap: 20px; }
+  .out { display: grid; }
+  .panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s 200ms; display: grid; gap: 16px; align-content: start; }
+  .pk:has(#kw-5:checked) .pn-5, .pk:has(#kw-10:checked) .pn-10, .pk:has(#kw-15:checked) .pn-15,
+  .pk:has(#kw-20:checked) .pn-20, .pk:has(#kw-25:checked) .pn-25, .pk:has(#kw-30:checked) .pn-30 { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .panel__name { font-weight: 600; }
+  .prices { margin: 0; display: grid; gap: 16px; }
+  .prices dt { font-size: var(--fs-s); color: var(--color-muted); font-weight: 600; }
+  .prices dd { margin: 0; }
+  .price { font: 700 var(--fs-price)/1.05 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price span:not(.from) { font-variant-numeric: tabular-nums; font-size: .6em; font-weight: 600; }
+  .price .from { font: 600 var(--fs-m)/1 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+  .hero__time { padding-top: 16px; border-top: 1px solid var(--color-line); font-weight: 600; font-size: var(--fs-s); }
+  .hero__actions { display: grid; gap: 12px; }
+  .hero__actions .btn { width: 100%; }
+
+  .all { grid-column: 1 / -1; }
+  .all summary { display: inline-flex; align-items: center; gap: .75rem; min-height: 52px; padding-inline: 1.25rem; border: 1.5px solid var(--color-text); border-radius: var(--radius); font-weight: 600; cursor: pointer; list-style: none; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .all summary::-webkit-details-marker { display: none; }
+  .all summary::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform 200ms var(--ease-out); }
+  .all[open] summary::after { transform: rotate(-135deg); }
+  .all summary:hover { background: var(--color-text); color: var(--color-paper); }
+  .all__wrap { margin-top: 24px; overflow-x: auto; }
+  .all table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  .all th, .all td { padding: 16px 8px 16px 0; text-align: left; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .all thead th { font-weight: 600; color: var(--color-muted); }
+  .all td { font: 700 var(--fs-m)/1.3 var(--font-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .t-kw { display: block; font: 700 var(--fs-m)/1.3 var(--font-display); }
+  .t-name { display: block; color: var(--color-muted); font-weight: 400; }
+
+  @media (min-width: 768px) {
+    :global(.hero) { padding-block: 56px var(--section-y); }
+    .scale__n { font-size: var(--fs-xl); }
+    .scale label { min-height: 72px; }
+    .hero__actions { grid-template-columns: auto 1fr; align-items: center; }
+    .hero__actions .btn { width: auto; }
+    .all table { font-size: var(--fs-m); }
+    .all th, .all td { padding-block: 20px; }
+    .t-kw, .all td { font-size: var(--fs-l); }
+  }
+  @media (min-width: 1100px) {
+    :global(.hero) { min-height: calc(100svh - var(--header-h)); display: grid; align-content: center; padding-block: 48px; }
+    .hero__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 48px; }
+    .hero__text { grid-column: 1 / span 7; }
+    .hero__price { grid-column: 8 / -1; padding: 32px; }
+    .hero__actions { grid-template-columns: 1fr; }
+    .hero__actions .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scale__ticks { animation: none; }
+    .scale__thumb, .panel { transition: none; }
+  }
+</style>

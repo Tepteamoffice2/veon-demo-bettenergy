@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+const facts = [
+  "Офіційна гарантія виробників обладнання",
+  "Гарантія на монтаж",
+  "Післягарантійне обслуговування",
+  "Віддалений моніторинг і енергоменеджмент",
+];
+---
+<Section id="guarantee" class="section section--mist gr" label="Гарантія та сервіс">
+  <div class="container gr__grid">
+    <div class="gr__head">
+      <h2>Гарантія та сервіс</h2>
+      <p class="lead muted">Гарантійний і сервісний супровід — останній крок «під ключ»: ми залишаємося на зв'язку після запуску.</p>
+    </div>
+    <ul class="gr__facts">{facts.map((f) => <li>{f}</li>)}</ul>
+    <dl class="gr__nums">
+      <div><dt>Орієнтовна окупність</dt><dd>3–5 років</dd></div>
+      <div><dt>Ресурс панелей</dt><dd>понад 20 років</dd></div>
+    </dl>
+  </div>
+</Section>
+<style>
+  .gr__grid { display: grid; gap: 40px; }
+  .gr__head { display: grid; gap: 20px; align-content: start; }
+  .gr__facts li { padding: 16px 0 16px 28px; border-bottom: 1px solid var(--color-line); position: relative; font-weight: 600; }
+  .gr__facts li:first-child { border-top: 1px solid var(--color-line); }
+  .gr__facts li::before { content: ""; position: absolute; left: 4px; top: 1.45em; width: 10px; height: 10px; background: var(--color-accent); border-radius: 50%; }
+  .gr__nums { margin: 0; display: grid; gap: 24px; }
+  .gr__nums dt { color: var(--color-muted); font-weight: 600; font-size: var(--fs-s); }
+  .gr__nums dd { margin: 4px 0 0; font: 700 var(--fs-price)/1.05 var(--font-display); letter-spacing: -.02em; }
+  @media (min-width: 1100px) {
+    .gr__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+    .gr__head { grid-column: 1 / span 5; }
+    .gr__facts { grid-column: 7 / span 6; }
+    .gr__nums { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
+  }
+</style>

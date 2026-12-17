@@ -1,0 +1,46 @@
+---
+import Section from "./Section.astro";
+import { steps } from "../data/site";
+---
+<Section id="turnkey" class="section section--mist tk" label="Під ключ — від дзвінка до запуску">
+  <div class="container">
+    <div class="sec-head"><h2>Під ключ — від дзвінка до запуску</h2></div>
+    <div class="tl" data-reveal>
+      <span class="tl__line" aria-hidden="true"><span class="tl__fill"></span></span>
+      <ol class="tl__steps">
+        {steps.map((s, i) => <li><span class="tl__dot" aria-hidden="true"></span><span class="tl__n">{String(i + 1).padStart(2, "0")}</span><span class="tl__t">{s}</span></li>)}
+      </ol>
+    </div>
+    <ul class="terms">
+      <li><strong>1–3 дні</strong> монтаж приватної СЕС</li>
+      <li><strong>Індивідуально</strong> комерційні об'єкти — за графіком проєкту</li>
+    </ul>
+  </div>
+</Section>
+<style>
+  .tl { position: relative; }
+  .tl__line { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--color-line); }
+  .tl__fill { position: absolute; inset: 0; background: var(--color-text); transform-origin: top; transform: scaleY(1); transition: transform 600ms var(--ease-out); }
+  :global(.js) .tl:not(.is-visible) .tl__fill { transform: scaleY(0); }
+  .tl__steps { display: grid; gap: 20px; }
+  .tl__steps li { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; padding-left: 32px; }
+  .tl__dot { position: absolute; left: 0; top: .45em; width: 16px; height: 16px; border-radius: 50%; background: var(--color-mist); border: 2px solid var(--color-text); }
+  .tl__n { font: 700 var(--fs-s)/1 var(--font-display); color: var(--color-muted); }
+  .tl__t { font: 600 var(--fs-l)/1.25 var(--font-display); }
+  .terms { display: grid; gap: 16px; margin-top: 48px; }
+  .terms li { display: grid; gap: 4px; padding-top: 16px; border-top: 1.5px solid var(--color-text); color: var(--color-muted); }
+  .terms strong { font: 700 var(--fs-xl)/1.1 var(--font-display); color: var(--color-text); }
+  @media (min-width: 900px) {
+    .tl { padding-top: 0; }
+    .tl__line { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; }
+    .tl__fill { transform-origin: left; transform: scaleX(1); transition-duration: 900ms; }
+    :global(.js) .tl:not(.is-visible) .tl__fill { transform: scaleX(0); }
+    .tl__steps { grid-template-columns: repeat(8, 1fr); gap: 16px; }
+    .tl__steps li { grid-template-columns: 1fr; row-gap: 8px; padding: 40px 0 0; align-content: start; }
+    .tl__dot { top: 0; }
+    .tl__t { font-size: var(--fs-m); line-height: 1.3; }
+    .terms { grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 72px; }
+  }
+  /* the base reveal would slide the whole strip: only the line fills */
+  :global(.js) .tl[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+</style>

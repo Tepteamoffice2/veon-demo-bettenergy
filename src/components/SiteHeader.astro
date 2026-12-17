@@ -1,0 +1,75 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phone, address } from "../data/site";
+const nav = [
+  ["#hero", "Ціни"], ["#business", "Бізнесу"], ["#objects", "Об'єкти"],
+  ["#turnkey", "Під ключ"], ["#storage", "Накопичувачі"], ["#contacts", "Контакти"],
+];
+---
+<header class="hd" data-rec="R-002">
+  <div class="container hd__row">
+    <a class="hd__logo" href="#top" aria-label="BETTENERGY — на початок сторінки">
+      <img src="/img/logo.webp" alt="BETTENERGY" width="495" height="120" />
+    </a>
+    <nav class="hd__nav" aria-label="Розділи сторінки" data-rec="R-209">
+      <ul>
+        {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hd__cta">
+      <a class="hd__tel" href={phone.tel}>{phone.full}</a>
+      <a class="btn hd__call" href={phone.tel} data-rec="R-202">Подзвонити</a>
+    </div>
+    <details class="hd__menu">
+      <summary>Меню</summary>
+      <div class="hd__panel">
+        <ul>
+          {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+          <li><FutureLink note="Розділ у розробці">Каталог обладнання</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Новини</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Про компанію</FutureLink></li>
+        </ul>
+        <p class="muted">{address}</p>
+        <a class="btn" href={phone.tel}>Подзвонити: {phone.short}</a>
+      </div>
+    </details>
+  </div>
+</header>
+<script>
+  const hd = document.querySelector<HTMLElement>(".hd");
+  const menu = document.querySelector<HTMLDetailsElement>(".hd__menu");
+  const onScroll = () => hd?.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.open) { menu.open = false; menu.querySelector("summary")?.focus(); } });
+</script>
+<style>
+  .hd { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid transparent; transition: border-color 200ms var(--ease-out); }
+  .hd.is-scrolled { border-bottom-color: var(--color-line); }
+  .hd__row { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1.5rem; }
+  .hd__logo { display: block; flex: none; border-radius: 4px; }
+  .hd__logo img { height: 28px; width: auto; }
+  .hd__nav, .hd__cta { display: none; }
+  .hd__nav ul { display: flex; gap: 1.5rem; }
+  .hd__nav a { display: inline-block; padding-block: .5rem; text-decoration: none; font-weight: 600; font-size: var(--fs-s); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2px no-repeat; transition: background-size 180ms var(--ease-out); }
+  .hd__nav a:hover { background-size: 100% 2px; }
+  .hd__tel { font-family: var(--font-display); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .hd__tel:hover { text-decoration: underline; }
+  .hd__call { min-height: 44px; padding-inline: 1.25rem; }
+  .hd__menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 48px; padding-inline: 1rem; border: 1.5px solid var(--color-text); border-radius: var(--radius); font-weight: 600; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .hd__menu summary::-webkit-details-marker { display: none; }
+  .hd__menu summary:hover, .hd__menu[open] summary { background: var(--color-text); color: var(--color-paper); }
+  .hd__menu:not([open]) .hd__panel { display: none; }
+  .hd__panel { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: 1.25rem; padding: 1rem var(--space) 1.5rem; background: var(--color-bg); border-bottom: 1px solid var(--color-line); max-height: calc(100dvh - var(--header-h) - var(--bar-h)); overflow-y: auto; }
+  .hd__panel li :is(a, .future-link) { display: flex; align-items: center; min-height: 48px; font-size: var(--fs-l); font-family: var(--font-display); font-weight: 600; text-decoration: none; }
+  .hd__panel .future-link { color: var(--color-muted); }
+  .hd__panel .future-link__note[aria-hidden="true"] { left: 0; transform: translate(0, -4px); }
+  .hd__panel .future-link:hover .future-link__note, .hd__panel .future-link:focus-visible .future-link__note { transform: translate(0, 0); }
+  @media (min-width: 1100px) {
+    .hd__logo img { height: 34px; }
+    .hd__nav, .hd__cta { display: flex; align-items: center; }
+    .hd__cta { gap: 1.25rem; }
+    .hd__menu { display: none; }
+  }
+</style>

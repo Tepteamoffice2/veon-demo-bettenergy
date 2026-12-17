@@ -1,0 +1,93 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { objects } from "../data/site";
+const def = "savyn";
+---
+<Section id="objects" rec="R-207,R-307,S-R103" class="section objs" label="Реалізовані об'єкти на шкалі потужності">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Реалізовані об'єкти на шкалі потужності</h2>
+      <p class="lead muted">Від 5 кВт для будинку до накопичувача 240 кВт·год для офісу. Оберіть мітку — побачите фото, завдання, обладнання та термін.</p>
+    </div>
+    <div class="rail" role="radiogroup" aria-label="Об'єкти за потужністю">
+      <div class="rail__line" aria-hidden="true"></div>
+      {objects.map((o, i) => (
+        <div class="item">
+          <input class="visually-hidden" type="radio" name="obj" id={`o-${o.id}`} checked={o.id === def} />
+          <label class="mark" for={`o-${o.id}`} style={`--c:${i + 1}`}>
+            <span class="mark__in" data-reveal style={`--reveal-delay:${i * 40}ms`}>
+              <span class="mark__n">{o.kw}</span>
+              <span class="mark__u">{o.unit}</span>
+              <span class="mark__p">{o.place}</span>
+            </span>
+          </label>
+          <div class="card">
+            <div class="card__in">
+              <img src={`/img/${o.img}.webp`} width="700" height="525" loading="lazy" decoding="async" alt={`${o.title}, ${o.location}`} />
+              <div class="card__body">
+                <h3>{o.title}</h3>
+                <dl>
+                  <div><dt>Замовник</dt><dd>{o.customer}</dd></div>
+                  <div><dt>Завдання</dt><dd>{o.task}</dd></div>
+                  <div><dt>Рішення</dt><dd>{o.solution}</dd></div>
+                  <div><dt>Локація</dt><dd>{o.location}</dd></div>
+                  <div><dt>Термін</dt><dd>{o.term}</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="objs__more muted">У портфоліо — 23 об'єкти з описом: від ДБЖ 6 кВт до УЗЕ 240 кВт·год. <FutureLink note="Розділ у розробці" class="objs__fl">Усі об'єкти</FutureLink></p>
+  </div>
+</Section>
+<style>
+  .rail { position: relative; display: grid; }
+  .rail__line { display: none; }
+  .item { border-top: 1px solid var(--color-line); }
+  .item:last-of-type { border-bottom: 1px solid var(--color-line); }
+  .mark { display: flex; align-items: baseline; gap: 12px; min-height: 64px; padding-block: 16px; cursor: pointer; transition: background-color 150ms var(--ease-out); }
+  .mark__in { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .mark__n { font: 700 var(--fs-h2)/1 var(--font-display); letter-spacing: -.02em; min-width: 3.4ch; padding-bottom: .12em; }
+  .mark__u { font-weight: 600; }
+  .mark__p { color: var(--color-muted); margin-left: auto; }
+  .item input:checked + .mark .mark__n { background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% .14em no-repeat; }
+  .item input:focus-visible + .mark { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .mark:hover .mark__n { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  /* card opens in place on mobile: grid rows 0fr -> 1fr */
+  .card { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 260ms var(--ease-out), opacity 260ms var(--ease-out); }
+  .card__in { overflow: hidden; min-height: 0; display: grid; gap: 20px; }
+  .item input:checked ~ .card { grid-template-rows: 1fr; opacity: 1; padding-bottom: 24px; }
+  .card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--color-mist); }
+  .card h3 { margin-bottom: 16px; }
+  .card dl { margin: 0; display: grid; gap: 12px; font-size: var(--fs-s); }
+  .card dl div { display: grid; gap: 2px; }
+  .card dt { color: var(--color-muted); font-weight: 600; }
+  .card dd { margin: 0; font-size: var(--fs-m); }
+  .objs__more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+  .objs__fl { color: var(--color-link); }
+  :global(.js) .mark__in[data-reveal]:not(.is-visible) { transform: translateY(12px); }
+  @media (max-width: 1099px) { :global(.js) .mark__in[data-reveal]:not(.is-visible) { opacity: 1; transform: none; } }
+
+  @media (min-width: 1100px) {
+    .rail { grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 0; }
+    .item { display: contents; }
+    .rail__line { display: block; grid-row: 1; grid-column: 1 / -1; align-self: end; height: 14px; margin-bottom: 0;
+      background: repeating-linear-gradient(90deg, var(--color-text) 0 1.5px, transparent 1.5px calc(100% / 9)) 0 0 / 100% 14px no-repeat, linear-gradient(var(--color-text), var(--color-text)) 0 0 / 100% 1.5px no-repeat; }
+    .mark { grid-row: 1; grid-column: var(--c); padding: 0 0 24px; min-height: 0; align-self: end; border-left: 0; }
+    .mark__in { flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 12px; }
+    .mark__n { font-size: clamp(2rem, 1.2rem + 2.2vw, 3rem); }
+    .mark__p { margin: 4px 0 0; font-size: var(--fs-s); }
+    .item:nth-of-type(n) .mark { z-index: 1; }
+    .item .card { grid-row: 2; grid-column: 1 / -1; display: none; opacity: 1; margin-top: 32px; padding: 0; }
+    .item input:checked ~ .card { display: block; padding: 0; animation: cardin 260ms var(--ease-out); }
+    .card__in { overflow: visible; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+    .card dl div { grid-template-columns: 9rem minmax(0, 1fr); gap: 24px; padding-block: 12px; border-top: 1px solid var(--color-line); }
+    .card dl { gap: 0; }
+    .card dl div:last-child { border-bottom: 1px solid var(--color-line); }
+  }
+  @keyframes cardin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; animation: none !important; } }
+</style>

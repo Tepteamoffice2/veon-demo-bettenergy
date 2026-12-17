@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import { phone, messengers, email, address, mapHref } from "../data/site";
+---
+<Section id="contacts" rec="R-202" class="section section--ink ct" label="Контакти">
+  <div class="container ct__grid">
+    <div class="ct__main" data-reveal>
+      <h2>Зателефонуйте — порахуємо вашу станцію</h2>
+      <a class="ct__tel" href={phone.tel}>{phone.full}</a>
+      <div class="chips ct__chips">
+        <a class="btn" href={phone.tel}>Подзвонити</a>
+        {messengers.map((m) => <a class="chip" href={m.href} rel="noopener">{m.name}</a>)}
+      </div>
+      <ul class="ct__info">
+        <li><span class="muted">E-mail</span> <a class="link" href={`mailto:${email}`}>{email}</a></li>
+        <li><span class="muted">Адреса</span> <span>{address} <a class="link" href={mapHref} rel="noopener">на карті</a></span></li>
+        <li><span class="muted">Графік</span> <span>Працюємо 24/7</span></li>
+      </ul>
+    </div>
+    <form class="ct__form" aria-labelledby="ct-form-h" onsubmit="return false">
+      <h3 id="ct-form-h">Заявка онлайн</h3>
+      <fieldset disabled>
+        <div class="f"><label for="f-name">Ім'я</label><input id="f-name" type="text" autocomplete="off" /></div>
+        <div class="f"><label for="f-tel">Телефон</label><input id="f-tel" type="tel" autocomplete="off" /></div>
+        <div class="f"><label for="f-kw">Потужність, кВт</label><input id="f-kw" type="text" autocomplete="off" /></div>
+      </fieldset>
+      <button class="btn" type="button" disabled aria-describedby="ct-hint">Надіслати заявку</button>
+      <p id="ct-hint" class="muted">Онлайн-заявка з'явиться в повній версії сайту. Зараз — телефон або месенджер.</p>
+    </form>
+  </div>
+</Section>
+<style>
+  .ct__grid { display: grid; gap: 48px; }
+  .ct__main { display: grid; gap: 28px; align-content: start; }
+  .ct__tel { font: 700 clamp(2rem, 1rem + 4.2vw, 4rem)/1.05 var(--font-display); letter-spacing: -.02em; text-decoration: none; color: var(--color-accent); white-space: nowrap; transition: color 150ms var(--ease-out); }
+  .ct__tel:hover { color: var(--color-paper); }
+  .ct__chips { align-items: center; }
+  .ct__info { display: grid; gap: 12px; }
+  .ct__info li { display: grid; gap: 2px 16px; padding-top: 12px; border-top: 1px solid var(--color-ink-line); }
+  .ct__form { display: grid; gap: 20px; align-content: start; padding: 24px; border: 1px solid var(--color-ink-line); border-radius: var(--radius); }
+  .ct__form fieldset { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .f { display: grid; gap: 4px; }
+  .f label { font-size: var(--fs-s); font-weight: 600; }
+  .f input { min-height: 52px; padding: 0 16px; border-radius: var(--radius); border: 1.5px solid var(--color-on-ink-muted); background: transparent; color: var(--color-paper); font: inherit; }
+  .f input:disabled { background: var(--color-ink-line); color: var(--color-on-ink-muted); cursor: not-allowed; }
+  .ct__form .btn { width: 100%; }
+  .ct__form p { font-size: var(--fs-s); }
+  @media (min-width: 768px) { .ct__info li { grid-template-columns: 6rem 1fr; } }
+  @media (min-width: 1100px) {
+    .ct__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+    .ct__main { grid-column: 1 / span 7; }
+    .ct__form { grid-column: 9 / -1; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/ui.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Business from "../components/Business.astro";
+import Objects from "../components/Objects.astro";
+import Turnkey from "../components/Turnkey.astro";
+import Storage from "../components/Storage.astro";
+import Guarantee from "../components/Guarantee.astro";
+import Contacts from "../components/Contacts.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { phone, email, address, legal } from "../data/site";
+
+const title = "Сонячні електростанції під ключ у Києві та області — ціни | BETTENERGY";
+const description = "СЕС під ключ для дому від 3 000 $ і для бізнесу від 325 $ за кВт. Монтаж приватної СЕС — 1–3 дні. Бровари, Київ і область. 067 454 75 82";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "BETTENERGY",
+  legalName: legal.name,
+  taxID: legal.edrpou,
+  description: "Сонячні електростанції під ключ для дому та бізнесу, системи накопичення енергії",
+  telephone: phone.full.replace(/\s/g, ""),
+  email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Гайдамацька, 18/1", addressLocality: "Бровари", addressRegion: "Київська область", addressCountry: "UA" },
+  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
+  areaServed: ["Київ", "Київська область"],
+};
+---
+<Base lang="uk" title={title} description={description} bodyRec="R-304,R-305">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <SiteHeader slot="header" />
+  <Hero />
+  <Business />
+  <Objects />
+  <Turnkey />
+  <Storage />
+  <Guarantee />
+  <Contacts />
+  <SiteFooter slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
